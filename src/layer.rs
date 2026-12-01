@@ -107,7 +107,7 @@ pub struct physis_MapRangeInstanceObject {
     pub weather: u32,
     pub bgm: u32,
     pub unk1: bool,
-    pub housing_subdivision: u8,
+    pub housing_subdivision: WardDivision,
     pub housing_block_id: u8,
     pub rest_bonus_effective: bool,
     pub discovery_id: u8,

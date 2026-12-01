@@ -671,7 +671,7 @@ pub extern "C" fn physis_sqpack_repair(resource: &physis_SqPackResource) -> bool
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 struct CustomResource {
     user_data: *mut c_void,
     read_func: extern "C" fn(*mut c_void, *const c_char) -> physis_Buffer,
