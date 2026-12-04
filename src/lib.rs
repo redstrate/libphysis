@@ -52,6 +52,11 @@ pub extern "C" fn physis_get_libphysis_version() -> *const c_char {
 }
 
 #[unsafe(no_mangle)]
+pub extern "C" fn physis_get_base_version() -> *const c_char {
+    ffi_to_c_string(&physis::BASE_VERSION.to_string())
+}
+
+#[unsafe(no_mangle)]
 pub extern "C" fn physis_free_string(string: *const c_char) {
     ffi_free_string(string);
 }
