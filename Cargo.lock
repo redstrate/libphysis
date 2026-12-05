@@ -192,7 +192,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "physis"
 version = "0.8.0"
-source = "git+https://github.com/redstrate/physis#c33c09883b80eae45a9ca7952f0214dc150c91a2"
+source = "git+https://github.com/redstrate/physis#364f7eeb2a785a7dbb05d859d5f61fea909c31e9"
 dependencies = [
  "binrw",
  "bitflags",
