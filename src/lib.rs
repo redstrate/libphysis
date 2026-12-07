@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2024 Joshua Goins <josh@redstrate.com>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use physis::repository::Category;
 use std::ffi::{CStr, CString};
 use std::fs::read;
 use std::mem;
@@ -107,6 +108,10 @@ pub extern "C" fn physis_free_file(buffer: &physis_Buffer) {
     drop(bytes);
 }
 
+#[unsafe(no_mangle)]
+pub extern "C" fn physis_category_to_directory(category: Category) -> *const c_char {
+    ffi_to_c_string(&Category::to_directory(&category).to_string())
+}
 mod model;
 
 mod race;
