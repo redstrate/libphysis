@@ -21,7 +21,7 @@ use std::ptr::{null, null_mut};
 
 #[repr(C)]
 pub struct physis_SqPackResource {
-    p_ptr: *mut SqPackResource,
+    pub(crate) p_ptr: *mut SqPackResource,
     pub platform: Platform,
     pub release: SqPackRelease,
 }
