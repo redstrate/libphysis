@@ -341,6 +341,25 @@ pub struct physis_WeaponInstanceObject {
 
 #[repr(C)]
 #[derive(Clone, Copy)]
+pub struct physis_CloudRangeInstanceObject {
+    pub parent_data: physis_RangeInstanceObject,
+    pub unk1: u32,
+    pub unk2: f32,
+    pub unk3: f32,
+    pub unk4: f32,
+    pub unk5: f32,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct physis_PositionMarkerInstanceObject {
+    pub position_marker_type: PositionMarkerType,
+    pub comment_japanese: *const c_char,
+    pub comment_english: *const c_char,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
 #[allow(dead_code)]
 pub enum physis_LayerEntry {
     Unknown,
@@ -378,6 +397,8 @@ pub enum physis_LayerEntry {
     FateRange(physis_FateRangeInstanceObject),
     SphereCastRange(),
     Weapon(physis_WeaponInstanceObject),
+    CloudRange(physis_CloudRangeInstanceObject),
+    PositionMarker(physis_PositionMarkerInstanceObject),
 }
 
 #[repr(C)]
@@ -687,6 +708,23 @@ pub(crate) fn convert_data(data: &LayerEntryData) -> physis_LayerEntry {
             animation_variant: weapon.animation_variant,
             visible: weapon.visible,
         }),
+        CloudRange(cloud_range) => physis_LayerEntry::CloudRange(physis_CloudRangeInstanceObject {
+            parent_data: physis_RangeInstanceObject {
+                shape: cloud_range.parent_data.shape,
+            },
+            unk1: cloud_range.unk1,
+            unk2: cloud_range.unk2,
+            unk3: cloud_range.unk3,
+            unk4: cloud_range.unk4,
+            unk5: cloud_range.unk5,
+        }),
+        PositionMarker(position_marker) => {
+            physis_LayerEntry::PositionMarker(physis_PositionMarkerInstanceObject {
+                position_marker_type: position_marker.position_marker_type,
+                comment_japanese: ffi_to_c_string(&position_marker.comment_japanese.value),
+                comment_english: ffi_to_c_string(&position_marker.comment_english.value),
+            })
+        }
         _ => physis_LayerEntry::Unknown,
     }
 }
@@ -801,6 +839,11 @@ pub(crate) fn free_layer(layer: &physis_Layer) {
             physis_LayerEntry::FateRange(_) => {}
             physis_LayerEntry::SphereCastRange() => {}
             physis_LayerEntry::Weapon(_) => {}
+            physis_LayerEntry::CloudRange(_) => {}
+            physis_LayerEntry::PositionMarker(position_marker) => {
+                ffi_free_string(position_marker.comment_japanese);
+                ffi_free_string(position_marker.comment_english);
+            }
         }
     }
     drop(data);
