@@ -5,7 +5,7 @@ use crate::exh::physis_EXH;
 use crate::{ffi_from_c_string, ffi_to_c_string, physis_Buffer};
 use physis::exd::EXD;
 use physis::{Language, Platform, ReadableFile};
-use std::os::raw::{c_char, c_uint};
+use std::os::raw::c_char;
 use std::ptr::{null, null_mut};
 use std::slice;
 
@@ -45,7 +45,7 @@ impl Default for physis_ExcelRow {
 pub struct physis_ExcelEntry {
     pub row_id: u32,
     pub subrows: *mut physis_ExcelRow,
-    pub subrow_count: c_uint,
+    pub subrow_count: u32,
 }
 
 impl Default for physis_ExcelEntry {
@@ -63,7 +63,7 @@ pub unsafe extern "C" fn physis_exd_calculate_filename(
     name: *const c_char,
     exh: &physis_EXH,
     language: Language,
-    page: c_uint,
+    page: u32,
 ) -> *const c_char {
     unsafe {
         let Some(r_name) = ffi_from_c_string(name) else {

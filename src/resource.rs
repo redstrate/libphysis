@@ -15,7 +15,7 @@ use physis::sqpack::Hash;
 use physis::{Language, Platform};
 use std::ffi::{CStr, c_void};
 use std::mem;
-use std::os::raw::{c_char, c_uint};
+use std::os::raw::c_char;
 use std::path::Path;
 use std::ptr::{null, null_mut};
 
@@ -105,9 +105,9 @@ pub extern "C" fn physis_sqpack_read(
 pub struct physis_ExcelSheetPage {
     p_ptr: *mut Sheet,
     page_index: u32,
-    pub entry_count: c_uint,
+    pub entry_count: u32,
     pub entries: *mut physis_ExcelEntry,
-    pub column_count: c_uint,
+    pub column_count: u32,
 }
 
 #[unsafe(no_mangle)]
@@ -236,8 +236,8 @@ pub unsafe extern "C" fn physis_sqpack_read_excel_sheet(
                 let page = physis_ExcelSheetPage {
                     p_ptr,
                     page_index: i as u32,
-                    column_count: (*exh.p_ptr).column_definitions.len() as c_uint,
-                    entry_count: page.entries.len() as u32,
+                    column_count: (*exh.p_ptr).column_definitions.len() as u32,
+                    entry_count: c_entries.len() as u32,
                     entries: c_entries.as_mut_ptr(),
                 };
 
@@ -292,8 +292,8 @@ pub unsafe extern "C" fn physis_custom_read_excel_sheet(
                 let page = physis_ExcelSheetPage {
                     p_ptr,
                     page_index: i as u32,
-                    column_count: (*exh.p_ptr).column_definitions.len() as c_uint,
-                    entry_count: page.entries.len() as u32,
+                    column_count: (*exh.p_ptr).column_definitions.len() as u32,
+                    entry_count: c_entries.len() as u32,
                     entries: c_entries.as_mut_ptr(),
                 };
 

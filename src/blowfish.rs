@@ -2,14 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use physis::blowfish::{SqexArgBlowfish, SteamTicketBlowfish};
-use std::os::raw::c_uint;
 use std::{mem, slice};
 
 #[unsafe(no_mangle)]
-pub extern "C" fn physis_blowfish_initialize(
-    key: *mut u8,
-    key_size: c_uint,
-) -> *mut SqexArgBlowfish {
+pub extern "C" fn physis_blowfish_initialize(key: *mut u8, key_size: u32) -> *mut SqexArgBlowfish {
     let data = unsafe { slice::from_raw_parts(key, key_size as usize) };
     Box::into_raw(Box::new(SqexArgBlowfish::new(data)))
 }
@@ -25,7 +21,7 @@ pub extern "C" fn physis_blowfish_free(blowfish: *mut SqexArgBlowfish) {
 pub extern "C" fn physis_blowfish_encrypt(
     blowfish: &SqexArgBlowfish,
     in_data: *mut u8,
-    in_data_size: c_uint,
+    in_data_size: u32,
     out_data: &mut *mut u8,
     out_data_size: *mut u32,
 ) -> bool {
@@ -52,7 +48,7 @@ pub extern "C" fn physis_blowfish_encrypt(
 pub extern "C" fn physism_blowfish_decrypt(
     blowfish: &SqexArgBlowfish,
     in_data: *mut u8,
-    in_data_size: c_uint,
+    in_data_size: u32,
     out_data: &mut *mut u8,
     out_data_size: *mut u32,
 ) -> bool {
@@ -78,7 +74,7 @@ pub extern "C" fn physism_blowfish_decrypt(
 #[unsafe(no_mangle)]
 pub extern "C" fn physis_steamticket_blowfish_initialize(
     key: *mut u8,
-    key_size: c_uint,
+    key_size: u32,
 ) -> *mut SteamTicketBlowfish {
     let data = unsafe { slice::from_raw_parts(key, key_size as usize) };
     Box::into_raw(Box::new(SteamTicketBlowfish::new(data)))
@@ -95,7 +91,7 @@ pub extern "C" fn physis_steamticket_physis_blowfish_free(blowfish: *mut SteamTi
 pub extern "C" fn physis_steamticket_blowfish_encrypt(
     blowfish: &SteamTicketBlowfish,
     in_data: *mut u8,
-    in_data_size: c_uint,
+    in_data_size: u32,
 ) {
     let in_data = unsafe { slice::from_raw_parts_mut(in_data, in_data_size as usize) };
 
