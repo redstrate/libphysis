@@ -12,6 +12,8 @@ There's currently no documentation specifically for C/C++, instead refer to the 
 
 Submitting patches to help fix bugs or add functionality is appreciated. Filing issues is useful too, but I do this in my free time so please don't expect professional support.
 
+This project follows the [standard AI policy for all xiv.zone projects](https://xiv.zone/ai-policy): it is not allowed.
+
 ## License
 
 ![GPLv3](https://www.gnu.org/graphics/gplv3-127x51.png)
